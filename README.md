@@ -92,7 +92,6 @@ Every library and font included in Waraq is open source, with one exception in t
 | IBM Plex Sans Arabic, Amiri, Tajawal, Aref Ruqaa, Great Vibes | Interface, document and signature fonts | OFL-1.1 |
 | [esbuild](https://esbuild.github.io) | Bundling the interface. Needed only to build it | MIT |
 
-The full licence texts are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 ## Build from source
 
