@@ -30,11 +30,12 @@ Waraq edits, fills, signs and reads PDF files on your own computer. There is no 
 The warnings appear because the app is not signed with a paid Microsoft or Apple developer certificate.
 To open PDFs by double-click, make Waraq the default PDF app (Windows and Linux).
 
-> **Status:** tested on Linux. The Windows and macOS builds have not been tested yet; reports are welcome.
+> **Status:** tested on Linux. The Windows build has only been checked under Wine, without its own window, and the macOS build has not been run yet; reports are welcome.
 
 ## Known limits
 
 - Edited text uses the app's own fonts, so it can look slightly different from the original.
+- Text typed in the Ruqaa font looks right, but «لا» can come out in the wrong order when it is copied or searched.
 - OCR can misread names, numbers, blurred pages and handwriting. Check the result.
 - Changing a signed file removes its digital signature, and a file carries one digital signature at a time.
 - A certificate created in the app shows as "not verified" to others. Official use needs one from a licensed provider.
@@ -45,6 +46,51 @@ To open PDFs by double-click, make Waraq the default PDF app (Windows and Linux)
 2. Write each translation between the quotes after `"translation"`.
 3. **Open a language file** reads it back in.
 
+## Technology
+
+Every library and font included in Waraq is open source, with one exception in the Windows version: `WebView2Loader.dll`, a small Microsoft file that starts the system web view. Its licence allows free redistribution, but Microsoft does not publish its source. The interface is plain HTML, CSS and JavaScript with no framework, shown in the web view that the system already has, so no browser is bundled.
+
+**Languages and platform**
+
+| Technology | Used for | Licence |
+|---|---|---|
+| [Go](https://go.dev) | The desktop app: window, files, local server, signing | BSD-3-Clause |
+| HTML, CSS, JavaScript | The interface | – |
+| WebAssembly | Runs PDFium, HarfBuzz and Tesseract at near-native speed | – |
+| WebView2 (Windows), WKWebView (macOS), WebKitGTK (Linux) | Shows the interface. Part of the system, not included in the app | Set by each system |
+
+**PDF, text and OCR**
+
+| Library | Used for | Licence |
+|---|---|---|
+| [PDFium](https://pdfium.googlesource.com/pdfium/) through [@embedpdf/pdfium](https://github.com/embedpdf/embed-pdf-viewer) | Displaying pages and reading and editing their content | BSD-3-Clause / Apache-2.0, MIT |
+| [pdf-lib](https://github.com/Hopding/pdf-lib) | Building and saving PDF files and forms | MIT |
+| [HarfBuzz](https://github.com/harfbuzz/harfbuzz) through [harfbuzzjs](https://github.com/harfbuzz/harfbuzzjs) | Joining Arabic letters and embedding fonts | Old MIT, MIT |
+| [bidi-js](https://github.com/lojjic/bidi-js) | Ordering mixed Arabic and English lines | MIT |
+| [Tesseract](https://github.com/tesseract-ocr/tesseract) through [tesseract.js](https://github.com/naptha/tesseract.js) | Offline OCR for Arabic and English (includes [Leptonica](http://www.leptonica.org)) | Apache-2.0, BSD-2-Clause |
+| [pako](https://github.com/nodeca/pako) | Compression | MIT and Zlib |
+
+**Desktop and signing (Go)**
+
+| Library | Used for | Licence |
+|---|---|---|
+| [webview](https://github.com/webview/webview) through [go-webview](https://github.com/abemedia/go-webview), [purego](https://github.com/ebitengine/purego) | Window on macOS and Linux | MIT, MIT, Apache-2.0 |
+| [go-webview2](https://github.com/jchv/go-webview2), [go-winloader](https://github.com/jchv/go-winloader) | Window on Windows | MIT, ISC |
+| `WebView2Loader.dll` (Microsoft) | Starts the web view on Windows. Source not published | BSD-3-Clause |
+| [zenity](https://github.com/ncruces/zenity) | File dialogs | MIT |
+| [pkcs7](https://github.com/digitorus/pkcs7), [go-pkcs12](https://github.com/SSLMate/go-pkcs12) | Digital signatures and certificates | MIT, BSD-3-Clause |
+| [golang.org/x](https://pkg.go.dev/golang.org/x) (crypto, image, sys) | Supporting libraries | BSD-3-Clause |
+
+**Design and build**
+
+| Project | Used for | Licence |
+|---|---|---|
+| [Lucide](https://lucide.dev) | Icons | ISC |
+| IBM Plex Sans Arabic, Amiri, Tajawal, Aref Ruqaa, Great Vibes | Interface, document and signature fonts | OFL-1.1 |
+| [esbuild](https://esbuild.github.io) | Bundling the interface. Needed only to build it | MIT |
+
+The full licence texts are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+
 ## Build from source
 
 Go 1.27+ is enough. The Go libraries are in `vendor/` and the built interface is in `ui/dist/`.
@@ -53,17 +99,19 @@ Go 1.27+ is enough. The Go libraries are in `vendor/` and the built interface is
 
 Set `CGO_ENABLED=0` when building for another system. Run `go mod tidy && go mod vendor` only when you want to update the libraries.
 
-To change the interface, edit `ui/src/`, then run `cd ui && npm install && sh build.sh` before building.
+To change the interface, edit `ui/src/`, then run `cd ui && npm install && npm run build` before building.
 
 | Path | What it does |
 |---|---|
 | `main.go`, `window_*.go` | Native window, file dialogs, local server |
 | `sign.go` | Certificates and digital signatures |
+| `seal*.go` | Encryption of saved signatures and recovery copies |
 | `ui/src/engine.js` | PDF engine |
 | `ui/src/text.js` | Arabic shaping and fonts |
 | `ui/src/app.js`, `app.css`, `i18n.js` | Interface, style, wording |
+| `scripts/package.sh` | Builds the packages for all systems |
 
-Built with Go, PDFium, HarfBuzz, pdf-lib and Tesseract. Licences are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+Run the tests with `go test .` and `cd ui && npm install && npm test`.
 
 ## Contributing
 
@@ -71,7 +119,14 @@ Bug reports, translations and pull requests are welcome. For a bug, please inclu
 
 ## Privacy
 
-The app talks to its own window through a server on `127.0.0.1`, protected by a random key created at each start. Settings, saved signatures and recovery copies stay in the `WaraqPDF` folder of your user configuration directory.
+The app talks to its own window through a server on `127.0.0.1`, protected by a random key created at each start. Everything it keeps stays in the `WaraqPDF` folder of your user configuration directory:
+
+| Saved item | Encrypted |
+|---|---|
+| Saved signatures, recovery copies of unsaved work | Yes, AES-256-GCM |
+| Settings, added languages, list of recent files | No |
+
+The encryption key is kept by your system: DPAPI on Windows, Keychain on macOS, and GNOME Keyring or KWallet on Linux (through `secret-tool`, from the package `libsecret-tools`). If the system has no such store, the key is saved in a file that only your user account can read, which is weaker protection. Encryption protects these files when they are copied to another computer or account. It does not protect them from programs running under your own account.
 
 ## License
 
