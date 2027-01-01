@@ -10,6 +10,7 @@ Waraq edits, fills, signs and reads PDF files on your own computer. There is no 
 ## Features
 
 - **Edit:** change existing text line by line; add text, pictures, shapes, drawings and watermarks; permanently remove private content.
+- **Write in many languages:** Arabic, English, French, Spanish, Persian and Urdu work out of the box. For Russian, Greek, Turkish, Hebrew, Hindi, Thai, Chinese, Japanese, Korean and others, Waraq finds a suitable font on your computer and puts only the letters used into the PDF.
 - **Organise:** merge, reorder, rotate, duplicate, delete and extract pages; add page numbers, including ١٢٣; open several files in tabs.
 - **Fill and build forms:** text boxes, text areas, drop-down lists, tick boxes, dates, numbers and signature boxes. Start from a template, find blanks automatically, or redesign an existing form.
 - **Sign:** draw, type or photograph a signature, or sign with a digital certificate (PKCS#12) and check signatures.
@@ -34,6 +35,8 @@ To open PDFs by double-click, make Waraq the default PDF app (Windows and Linux)
 
 ## Known limits
 
+- Languages beyond the built-in fonts need a font for that language on the computer. Windows and macOS include most of them; on Linux, install one such as `fonts-noto-core` or `fonts-noto-cjk`. Fonts whose licence forbids embedding are skipped.
+- In files made by other programs, a few words in Hindi, Tamil, Thai, Burmese or Khmer can be read with repeated or misplaced signs. Check the line before you edit it.
 - Edited text uses the app's own fonts, so it can look slightly different from the original.
 - Text typed in the Ruqaa font looks right, but «لا» can come out in the wrong order when it is copied or searched.
 - OCR can misread names, numbers, blurred pages and handwriting. Check the result.
@@ -105,6 +108,7 @@ To change the interface, edit `ui/src/`, then run `cd ui && npm install && npm r
 |---|---|
 | `main.go`, `window_*.go` | Native window, file dialogs, local server |
 | `sign.go` | Certificates and digital signatures |
+| `fonts.go` | Finds fonts of this computer for other languages |
 | `seal*.go` | Encryption of saved signatures and recovery copies |
 | `ui/src/engine.js` | PDF engine |
 | `ui/src/text.js` | Arabic shaping and fonts |
