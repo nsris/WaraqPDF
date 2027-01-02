@@ -94,7 +94,6 @@ Every library and font included in Dawat is open source, with one exception in t
 | IBM Plex Sans Arabic, Amiri, Tajawal, Aref Ruqaa, Great Vibes | Interface, document and signature fonts | OFL-1.1 |
 | [esbuild](https://esbuild.github.io) | Bundling the interface. Needed only to build it | MIT |
 
-The full licence texts are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 ## Build from source
 
@@ -136,7 +135,7 @@ The encryption key is kept by your system: DPAPI on Windows, Keychain on macOS, 
 
 ## License
 
-Dawat PDF is open source under the [MIT License](LICENSE). The libraries and fonts it includes keep their own licences, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+Dawat PDF is open source under the [MIT License](LICENSE). The libraries and fonts it includes keep their own licences.
 
 ---
 
