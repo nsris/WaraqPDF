@@ -96,7 +96,6 @@
 | IBM Plex Sans Arabic وAmiri وTajawal وAref Ruqaa وGreat Vibes | خطوط الواجهة والمستندات والتواقيع | OFL-1.1 |
 | [esbuild](https://esbuild.github.io) | تجميع ملفات الواجهة. مطلوب للبناء فقط | MIT |
 
-النصوص الكاملة للرخص في ملف [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 ## البناء من المصدر
 
@@ -152,8 +151,7 @@ cd ui && npm install && npm run build
 
 ## الرخصة
 
-«ورق PDF» مفتوح المصدر برخصة [MIT](LICENSE). تحتفظ المكتبات والخطوط المدمجة فيه برخصها الخاصة، وهي مذكورة في ملف [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
-
+«ورق PDF» مفتوح المصدر برخصة [MIT](LICENSE). تحتفظ المكتبات والخطوط المدمجة فيه برخصها الخاصة.
 ---
 
 © 2027 NSR Information Systems · [WWW.NSR.IS](https://www.nsr.is)
