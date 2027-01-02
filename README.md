@@ -1,5 +1,7 @@
 # Waraq PDF
 
+**English** · [العربية](README.ar.md)
+
 **A small, offline, open-source PDF editor with full Arabic and English support.**
 Windows · macOS · Linux
 
@@ -92,6 +94,7 @@ Every library and font included in Waraq is open source, with one exception in t
 | IBM Plex Sans Arabic, Amiri, Tajawal, Aref Ruqaa, Great Vibes | Interface, document and signature fonts | OFL-1.1 |
 | [esbuild](https://esbuild.github.io) | Bundling the interface. Needed only to build it | MIT |
 
+The full licence texts are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 ## Build from source
 
@@ -130,6 +133,10 @@ The app talks to its own window through a server on `127.0.0.1`, protected by a 
 | Settings, added languages, list of recent files | No |
 
 The encryption key is kept by your system: DPAPI on Windows, Keychain on macOS, and GNOME Keyring or KWallet on Linux (through `secret-tool`, from the package `libsecret-tools`). If the system has no such store, the key is saved in a file that only your user account can read, which is weaker protection. Encryption protects these files when they are copied to another computer or account. It does not protect them from programs running under your own account.
+
+## License
+
+Waraq PDF is open source under the [MIT License](LICENSE). The libraries and fonts it includes keep their own licences, listed in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 ---
 
